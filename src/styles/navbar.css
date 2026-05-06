@@ -1,0 +1,140 @@
+/* ===== Navbar Container ===== */
+.navbar {
+    width: 100%;
+    height: 80px;
+    background: rgba(15, 23, 42, 0.85); /* Premium Dark Glass */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar-container {
+    width: 90%;
+    max-width: 1200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo-img {
+    width: 130px;
+    height: auto;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.nav-logo-img:hover {
+    transform: scale(1.05);
+}
+
+/* ===== Desktop Links ===== */
+.navbar-links {
+    display: flex;
+    gap: 35px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar-links a {
+    text-decoration: none;
+    color: #cbd5e1; /* Subtle Grey-White */
+    font-size: 17px;
+    font-weight: 500;
+    position: relative;
+    transition: 0.3s ease;
+}
+
+.navbar-links a:hover, 
+.navbar-links a.active {
+    color: #2cffc9; /* Neon Accent */
+}
+
+/* Underline Animation */
+.navbar-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 0%;
+    height: 2px;
+    background-color: #2cffc9;
+    transition: 0.4s ease;
+}
+
+.navbar-links a:hover::after,
+.navbar-links a.active::after {
+    width: 100%;
+}
+
+/* ===== Hamburger Menu Icon ===== */
+.hamburger {
+    display: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.bar {
+    width: 28px;
+    height: 3px;
+    background-color: #ffffff;
+    transition: 0.4s ease;
+    border-radius: 10px;
+}
+
+/* ===== Responsive (Mobile & Tablet) ===== */
+@media (max-width: 768px) {
+    /* 1. Body se overflow hatane ke liye (Isko CSS ke top pe bhi rakh sakte ho) */
+    html, body {
+        overflow-x: hidden;
+        width: 100%;
+    }
+
+    .hamburger {
+        display: flex;
+        z-index: 1001;
+    }
+
+    /* Hamburger to 'X' Animation */
+    .hamburger.active .bar:nth-child(2) { opacity: 0; }
+    .hamburger.active .bar:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+    .hamburger.active .bar:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+    .navbar-links {
+        position: fixed;
+        right: -100%; /* Bahar rahega */
+        top: 0;
+        height: 100vh;
+        width: 75%; 
+        background: rgba(10, 15, 30, 0.98);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), right 0.4s ease;
+        box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+        
+        /* 2. Overflow and Invisible fix */
+        visibility: hidden; /* Jab band ho tab invisible rahe */
+        pointer-events: none; /* Click na ho sake */
+    }
+
+    .navbar-links.show {
+        right: 0; 
+        visibility: visible; /* Show hone par visible */
+        pointer-events: auto; /* Clicks allow karein */
+    }
+
+    .navbar-links a {
+        font-size: 22px;
+        width: 100%;
+        text-align: center;
+        padding: 10px 0;
+    }
+}

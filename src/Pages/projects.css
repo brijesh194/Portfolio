@@ -1,0 +1,195 @@
+/* ===========================
+   GLOBAL & HERO
+=========================== */
+.projects-page {
+  background: #0a0c14;
+  color: #ffffff;
+  padding-bottom: 100px;
+  position: relative;
+  z-index: 2;
+  overflow-x: hidden;
+}
+
+.projects-hero {
+  text-align: center;
+  padding: 120px 20px 40px;
+}
+
+.projects-hero h1 {
+  font-size: clamp(32px, 8vw, 56px); /* Responsive font */
+  font-weight: 800;
+}
+
+.projects-hero span {
+  background: linear-gradient(90deg, #00f2fe, #ff00cc);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* ===========================
+   FILTER TABS (Mobile Friendly)
+=========================== */
+.filter-tabs-container {
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+  margin-bottom: 60px;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto; /* Mobile par swipe hoga */
+  padding: 10px 5px;
+  scrollbar-width: none; /* Hide scrollbar */
+}
+
+.filter-tabs::-webkit-scrollbar { display: none; }
+
+.filter-tabs button {
+  white-space: nowrap;
+  padding: 10px 24px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.filter-tabs button.active {
+  background: #7f5cff;
+  color: white;
+  border-color: #7f5cff;
+  box-shadow: 0 5px 15px rgba(127, 92, 255, 0.4);
+}
+
+/* ===========================
+   FEATURED SECTION (Redesigned)
+=========================== */
+.featured-project {
+  padding: 0 5% 100px;
+  display: flex;
+  justify-content: center;
+}
+
+.featured-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  padding: 40px;
+  max-width: 1100px;
+  align-items: center;
+  backdrop-filter: blur(10px);
+}
+
+.featured-left img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.featured-tag {
+  color: #00eaff;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.featured-right h2 { font-size: 32px; margin-bottom: 15px; }
+
+.btn-primary {
+  background: linear-gradient(90deg, #00f2fe, #7f5cff);
+  border: none; padding: 12px 30px; border-radius: 10px; color: white; cursor: pointer;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2); padding: 12px 30px; border-radius: 10px; color: white; cursor: pointer; margin-left: 10px;
+}
+
+/* ===========================
+   PROJECT GRID
+=========================== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 30px;
+  padding: 0 5%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.project-card {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  transition: 0.4s;
+}
+
+.project-img-wrapper {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.project-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.project-card:hover .project-overlay { opacity: 1; }
+.project-card:hover .project-img-wrapper img { transform: scale(1.1); }
+
+.icon-link {
+  color: white; font-size: 24px; transition: 0.3s;
+}
+.icon-link:hover { color: #00eaff; transform: translateY(-5px); }
+
+.project-info { padding: 25px; }
+.project-category { color: #7f5cff; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+.project-info h3 { margin: 10px 0; font-size: 20px; }
+.project-info p { color: #94a3b8; font-size: 14px; line-height: 1.6; }
+
+/* ===========================
+   MOBILE RESPONSIVE FIXES
+=========================== */
+@media (max-width: 900px) {
+  .featured-card {
+    grid-template-columns: 1fr;
+    padding: 25px;
+    text-align: center;
+  }
+  
+  .featured-buttons { justify-content: center; }
+}
+
+@media (max-width: 600px) {
+  .projects-grid {
+    grid-template-columns: 1fr; /* Mobile par single column */
+
+    position: relative;
+    left: 5px;
+  }
+  
+  .featured-right h2 { font-size: 24px; }
+  
+  .btn-secondary { margin-left: 0; margin-top: 10px; width: 100%; }
+  .btn-primary { width: 100%; }
+  .featured-buttons { flex-direction: column; gap: 0; }
+}

@@ -1,0 +1,154 @@
+/* ===== About Section Main ===== */
+.about-section {
+    position: relative;
+    padding: 100px 5%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at left bottom, rgba(44, 255, 201, 0.05), transparent 40%);
+    overflow: hidden;
+    z-index: 2 ;
+}
+
+.about-container {
+    max-width: 1200px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+}
+
+/* ===== Left Content ===== */
+.about-left {
+    flex: 1;
+}
+
+.about-subtitle {
+    color: #2cffc9;
+    letter-spacing: 4px;
+    font-size: 14px;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+.about-content p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 20px;
+}
+
+.pink-text {
+    color: #ec4899;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(236, 72, 153, 0.3);
+}
+
+/* ===== Right Section (Image Area) ===== */
+.about-right {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-wrapper {
+    position: relative;
+    padding: 20px;
+}
+
+.image-box {
+    width: 320px;
+    height: 380px;
+    background: #1e293b;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6; /* Pehle thoda kam opacity */
+    transition: 0.5s ease;
+}
+
+/* Hover Effects */
+.image-box:hover {
+    transform: translateY(-10px) rotate(-2deg);
+    box-shadow: 0 20px 40px rgba(44, 255, 201, 0.2);
+    border-color: #2cffc9;
+}
+
+.image-box:hover img {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+/* Vertical Label Design */
+.about-label {
+    position: absolute;
+    width: 100%;
+    left: 55%;
+    top: 50%;
+    transform: rotate(90deg);
+    background: linear-gradient(90deg, #2cffc9, #00d2ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    font-size: 24px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    opacity: 0.3;
+}
+
+.vertical-line {
+    position: absolute;
+    right: -20px;
+    top: 60%;
+    width: 2px;
+    height: 150px;
+    background: linear-gradient(to bottom, #2cffc9, transparent);
+}
+
+/* ===== RESPONSIVE SETTINGS ===== */
+
+@media (max-width: 992px) {
+    .about-container {
+        flex-direction: column-reverse; /* Mobile pe image upar/niche text */
+        text-align: center;
+        gap: 80px;
+    }
+
+    .about-left p {
+        max-width: 100%;
+    }
+
+    .about-label {
+        display: none; /* Mobile pe label hata dete hain cleanup ke liye */
+    }
+}
+
+@media (max-width: 480px) {
+    .about-section {
+        padding: 60px 20px;
+    }
+
+    .image-box {
+        width: 260px;
+        height: 320px;
+    }
+
+    .about-subtitle {
+        font-size: 12px;
+    }
+
+    .about-content p {
+        font-size: 15px;
+    }
+}
